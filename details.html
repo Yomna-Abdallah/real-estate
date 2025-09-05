@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-navy: #1e3a5f;
+            --accent-gold: #d4af37;
+            --light-gold: #f5e6a8;
+            --text-dark: #2c3e50;
+            --text-light: #6c757d;
+            --white: #ffffff;
+            --light-gray: #f8f9fa;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-navy);
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-navy);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--primary-navy);
+            color: var(--white);
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-gold);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(30, 58, 95, 0.8), rgba(30, 58, 95, 0.8)), url("assets/photo-1600596542815-ffad4c1539a9.avif");
+            background-size: cover;
+            background-position: center;
+            color: var(--white);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .search-bar {
+            background-color: var(--white);
+            border-radius: 50px;
+            padding: 10px;
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .search-bar input {
+            flex: 1;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 50px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .search-bar button {
+            background-color: var(--accent-gold);
+            color: var(--primary-navy);
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .search-bar button:hover {
+            background-color: var(--light-gold);
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin: 60px 0 40px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Property Details Section */
+        .property-details {
+            padding: 40px 0;
+        }
+
+        .property-gallery {
+            position: relative;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-main {
+            width: 100%;
+            height: 500px;
+            position: relative;
+        }
+
+        .gallery-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-thumbs {
+            display: flex;
+            padding: 10px;
+            background-color: var(--light-gray);
+        }
+
+        .thumb {
+            width: 100px;
+            height: 70px;
+            margin: 0 5px;
+            cursor: pointer;
+            border-radius: 5px;
+            overflow: hidden;
+            opacity: 0.7;
+            transition: var(--transition);
+        }
+
+        .thumb:hover,
+        .thumb.active {
+            opacity: 1;
+        }
+
+        .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+        }
+
+        .gallery-nav button {
+            background-color: rgba(255, 255, 255, 0.8);
+            color: var(--primary-navy);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .gallery-nav button:hover {
+            background-color: var(--white);
+        }
+
+        .vr-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--accent-gold);
+            color: var(--primary-navy);
+            padding: 10px 15px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .vr-badge:hover {
+            background-color: var(--light-gold);
+            transform: translateY(-2px);
+        }
+
+        .vr-badge i {
+            margin-right: 8px;
+        }
+
+        .property-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        .property-info h2 {
+            font-size: 2.2rem;
+            color: var(--primary-navy);
+            margin-bottom: 10px;
+        }
+
+        .property-meta {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            margin-right: 30px;
+            margin-bottom: 15px;
+        }
+
+        .meta-item i {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+            margin-right: 10px;
+        }
+
+        .property-description {
+            margin-bottom: 30px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+        }
+
+        .feature i {
+            color: var(--accent-gold);
+            margin-right: 10px;
+        }
+
+        .property-sidebar {
+            background-color: var(--light-gray);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-navy);
+            margin-bottom: 20px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .contact-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .contact-btn i {
+            margin-right: 10px;
+        }
+
+        .btn-call {
+            background-color: var(--primary-navy);
+            color: var(--white);
+        }
+
+        .btn-call:hover {
+            background-color: #2a4d7c;
+        }
+
+        .btn-email {
+            background-color: var(--accent-gold);
+            color: var(--primary-navy);
+        }
+
+        .btn-email:hover {
+            background-color: var(--light-gold);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+            color: var(--white);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+        .ai-assistant {
+            background-color: var(--white);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .ai-assistant h3 {
+            display: flex;
+            align-items: center;
+            color: var(--primary-navy);
+            margin-bottom: 15px;
+        }
+
+        .ai-assistant h3 i {
+            margin-right: 10px;
+            color: var(--accent-gold);
+        }
+
+        .ai-assistant p {
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-navy);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .footer-column p {
+            margin-bottom: 20px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Chatbot */
+        .chatbot {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: var(--accent-gold);
+            color: var(--primary-navy);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            z-index: 999;
+        }
+
+        .chatbot:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .property-content {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-main {
+                height: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 0;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                background-color: var(--white);
+                width: 100%;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                transition: var(--transition);
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                margin: 15px 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .gallery-main {
+                height: 300px;
+            }
+
+            .gallery-nav button {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .property-info h2 {
+                font-size: 1.8rem;
+            }
+
+            .price {
+                font-size: 1.8rem;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-thumbs {
+                overflow-x: auto;
+                padding: 10px 5px;
+            }
+
+            .thumb {
+                min-width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Web.<span>Logo</span></a>
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Properties Listing</a></li>
+                    <li><a href="property.html">Property Details</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+                <a href="#" class="btn">Sign In</a>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Find Your Dream Home With AI Technology</h1>
+            <p>Discover premium properties with cutting-edge virtual tours and AI-powered search</p>
+            <div class="search-bar">
+                <input type="text" placeholder="Describe your dream home... (e.g. 3 bedroom apartment with ocean view)">
+                <button>Search Properties</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Property Details Page -->
+    <div id="property-page" class="page-content">
+        <div class="container">
+            <div class="property-details">
+                <div class="property-gallery">
+                    <div class="gallery-main">
+                        <img src="assets/3d-rendering-loft-scandinavian-living-room-with-working-table-bookshelf.jpg" alt="Luxury Villa" id="main-image">
+                        <div class="gallery-nav">
+                            <button id="prev-btn"><i class="fas fa-chevron-left"></i></button>
+                            <button id="next-btn"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="vr-badge">
+                            <i class="fas fa-vr-cardboard"></i>
+                            View in VR
+                        </div>
+                    </div>
+                    <div class="gallery-thumbs">
+                        <div class="thumb active" data-image="assets/3d-rendering-loft-scandinavian-living-room-with-working-table-bookshelf.jpg">
+                            <img src="assets/3d-rendering-loft-scandinavian-living-room-with-working-table-bookshelf.jpg" alt="Living Room">
+                        </div>
+                        <div class="thumb" data-image="assets/modern-stylish-scandinavian-kitchen-interior-with-kitchen-accessories.jpg">
+                            <img src="assets/modern-stylish-scandinavian-kitchen-interior-with-kitchen-accessories.jpg" alt="Kitchen">
+                        </div>
+                        <div class="thumb" data-image="assets/3d-rendering-beautiful-luxury-bedroom-suite-hotel-with-working-table.jpg">
+                            <img src="assets/3d-rendering-beautiful-luxury-bedroom-suite-hotel-with-working-table.jpg" alt="Exterior">
+                        </div>
+                        <div class="thumb" data-image="assets/interior-design-decoration.jpg">
+                            <img src="assets/interior-design-decoration.jpg" alt="Bathroom">
+                        </div>
+                        <div class="thumb" data-image="assets/beautiful-modern-building-modern-architecture.jpg">
+                            <img src="assets/beautiful-modern-building-modern-architecture.jpg" alt="Bedroom">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="property-content">
+                    <div class="property-info">
+                        <h2>Modern Luxury Villa with Ocean View</h2>
+                        <p class="location"><i class="fas fa-map-marker-alt"></i> 123 Coastal Drive, Malibu, CA</p>
+
+                        <div class="property-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-bed"></i>
+                                <span>4 Bedrooms</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-bath"></i>
+                                <span>3 Bathrooms</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-ruler-combined"></i>
+                                <span>3,200 sq ft</span>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-car"></i>
+                                <span>2 Garage</span>
+                            </div>
+                        </div>
+
+                        <div class="property-description">
+                            <h3>Description</h3>
+                            <p>Experience luxurious coastal living in this stunning modern villa featuring panoramic ocean views. This architecturally significant residence boasts floor-to-ceiling windows, premium finishes, and seamless indoor-outdoor living spaces.</p>
+                            <p>The open concept main level features a gourmet kitchen with top-of-the-line appliances, a spacious living area with a contemporary fireplace, and dining area that opens to the expansive terrace with infinity pool.</p>
+                        </div>
+
+                        <h3>Features</h3>
+                        <div class="features">
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Smart Home System</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Infinity Pool</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Home Theater</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Wine Cellar</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Solar Panels</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Security System</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Hardwood Flooring</span>
+                            </div>
+                            <div class="feature">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Central Air Conditioning</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="property-sidebar">
+                        <div class="price">$3,450,000</div>
+                        <p>Schedule a viewing or request more information about this property</p>
+
+                        <div class="contact-buttons">
+                            <div class="contact-btn btn-call">
+                                <i class="fas fa-phone"></i>
+                                Call Owner
+                            </div>
+                            <div class="contact-btn btn-email">
+                                <i class="fas fa-envelope"></i>
+                                Email Owner
+                            </div>
+                            <div class="contact-btn btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i>
+                                WhatsApp
+                            </div>
+                        </div>
+
+                        <div class="ai-assistant">
+                            <h3><i class="fas fa-robot"></i> Property AI Assistant</h3>
+                            <p>Hi! I can help you understand this property's features, value comparison, and answer any questions.</p>
+                            <input type="text" placeholder="Ask about this property..." style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 4px; margin-bottom: 10px;">
+                            <button class="btn" style="width: 100%;">Ask Question</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Nexus Realty</h3>
+                    <p>Combining cutting-edge technology with real estate expertise to help you find your perfect property.</p>
+                    <p>123 Innovation Drive<br>Tech Valley, CA 94305</p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html">Properties</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Buying</a></li>
+                        <li><a href="#">Selling</a></li>
+                        <li><a href="#">Renting</a></li>
+                        <li><a href="#">Property Management</a></li>
+                        <li><a href="#">Investment Consulting</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Connect With Us</h3>
+                    <div class="social-links" style="justify-content: flex-start;">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <p>Subscribe to our newsletter for updates</p>
+                    <div style="display: flex;">
+                        <input type="email" placeholder="Your email" style="flex: 1; padding: 12px; border: none; border-radius: 4px 0 0 4px;">
+                        <button style="background: var(--accent-gold); color: var(--primary-navy); border: none; padding: 12px 15px; border-radius: 0 4px 4px 0; cursor: pointer;">Subscribe</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2023 Nexus Realty. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot">
+        <i class="fas fa-comment-alt"></i>
+    </div>
+
+    <script>
+        // Image Carousel Functionality
+        const mainImage = document.getElementById('main-image');
+        const thumbs = document.querySelectorAll('.thumb');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        let currentImageIndex = 0;
+        const images = [
+            'assets/3d-rendering-loft-scandinavian-living-room-with-working-table-bookshelf.jpg',
+            'assets/modern-stylish-scandinavian-kitchen-interior-with-kitchen-accessories.jpg',
+            'assets/3d-rendering-beautiful-luxury-bedroom-suite-hotel-with-working-table.jpg',
+            'assets/interior-design-decoration.jpg',
+            'assets/beautiful-modern-building-modern-architecture.jpg'
+        ];
+
+        // Set up thumbnails
+        thumbs.forEach((thumb, index) => {
+            thumb.addEventListener('click', () => {
+                currentImageIndex = index;
+                updateMainImage();
+                updateThumbnails();
+            });
+        });
+
+        // Previous and Next buttons
+        prevBtn.addEventListener('click', () => {
+            currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+            updateMainImage();
+            updateThumbnails();
+        });
+
+        nextBtn.addEventListener('click', () => {
+            currentImageIndex = (currentImageIndex + 1) % images.length;
+            updateMainImage();
+            updateThumbnails();
+        });
+
+        function updateMainImage() {
+            mainImage.src = images[currentImageIndex];
+            mainImage.alt = thumbs[currentImageIndex].querySelector('img').alt;
+        }
+
+        function updateThumbnails() {
+            thumbs.forEach((thumb, index) => {
+                if (index === currentImageIndex) {
+                    thumb.classList.add('active');
+                } else {
+                    thumb.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+</html>
